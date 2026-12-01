@@ -2,9 +2,9 @@ import numpy as np
 
 print("Задание 1. Создание массивов")
 hours = np.arange(0, 22, 3)
-line = np.linspace(0, 1, 5)
+line = np.linspace(-np.pi, np.pi, 100)
 zeros = np.zeros(6, dtype=int)
-unknown_table = np.full((2, 3), -1)
+unknown_table = np.full((5, 4), 99)
 identity = np.eye(3, dtype=int)
 
 print("hours:", hours)
@@ -24,6 +24,8 @@ temperatures = np.array([
     [11, 13, 16, 17],
     [10, 12, 15, 18],
 ])
+
+print(temperatures[:,::2])
 print("shape:", temperatures.shape, "ndim:", temperatures.ndim,
       "size:", temperatures.size)
 print("Вторая строка, третий столбец:", temperatures[1, 2])

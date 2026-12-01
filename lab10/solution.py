@@ -53,4 +53,5 @@ print(replace_rectangle(mat,1,2,0,1,99))
 print(matrix_vector_product(mat,[0,1,2,3]))
 print(mat, mat1)
 print(transpose_matrix(mat))
+print(point_distance([1,1], [5,5]))
 
