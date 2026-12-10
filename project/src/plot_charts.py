@@ -1,8 +1,7 @@
-"""Построение графиков для проекта о продажах видеоигр."""
 
 import matplotlib.pyplot as plt
 
-from analysis import total_by_category, yearly_totals
+from analysis import number_from, total_by_category, yearly_totals
 from load_data import PROJECT_DIR, load_rows
 
 
@@ -52,6 +51,31 @@ def plot_sales_by_genre():
     print(f"График сохранён: {chart_path.relative_to(PROJECT_DIR)}")
 
 
+def plot_sales_distribution():
+    """Гистограмма распределения мировых продаж одной игры."""
+    rows, _ = load_rows()
+    sales_values = []
+    for row in rows:
+        sales = number_from(row, "Global_Sales")
+        if sales is not None:
+            sales_values.append(sales)
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+    ax.hist(sales_values, bins=30, edgecolor="black")
+    ax.set_title("Распределение мировых продаж видеоигр")
+    ax.set_xlabel("Продажи одной игры, млн копий")
+    ax.set_ylabel("Количество игр")
+    ax.grid(axis="y", alpha=0.3)
+
+    charts_dir = PROJECT_DIR / "charts"
+    charts_dir.mkdir(exist_ok=True)
+    chart_path = charts_dir / "sales_distribution.png"
+    fig.savefig(chart_path, dpi=160, bbox_inches="tight")
+    plt.close(fig)
+    print(f"График сохранён: {chart_path.relative_to(PROJECT_DIR)}")
+
+
 if __name__ == "__main__":
     plot_yearly_sales()
     plot_sales_by_genre()
+    plot_sales_distribution()
